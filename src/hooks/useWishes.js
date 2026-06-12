@@ -11,7 +11,7 @@ import {
 import { db } from "../lib/firebase";
 
 // ⚠️ TROJAN HORSE — The celebrant's secret trigger phrase
-// Tell Comr. Sanusi to type exactly this as his wish message
+// Tell Hon. Sanusi to type exactly this as his wish message
 export const CELEBRANT_TRIGGER = "Sanusi a Winner";
 
 export function useWishes() {

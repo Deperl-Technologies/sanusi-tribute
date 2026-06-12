@@ -161,7 +161,7 @@ const PRAYER = [
   "And still — there is more to do.",
   "This year, I receive more. I give more. I become more.",
   "To God be the glory.",
-  "— Comr. Sanusi Monsuru Arisekola",
+  "— Hon. Sanusi Monsuru Arisekola",
 ];
 
 // ─── Main ─────────────────────────────────────────────────────
@@ -304,7 +304,7 @@ export default function CelebrantReveal({ isOpen, onClose }) {
                   className="gold-sweep reveal-name"
                   style={{ textShadow: "0 4px 30px rgba(0,0,0,0.8)" }}
                 >
-                  Comr. Sanusi
+                  Hon. Sanusi
                   <br />
                   Monsuru Arisekola
                 </h1>

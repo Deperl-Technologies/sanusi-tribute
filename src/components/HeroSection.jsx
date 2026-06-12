@@ -34,7 +34,7 @@ export default function HeroSection() {
       {/* ── Full-screen background photo — bold, sharp, no blur ── */}
       <motion.img
         src={HERO_PHOTO}
-        alt="Comr. Sanusi Monsuru Arisekola"
+        alt="Hon. Sanusi Monsuru Arisekola"
         initial={{ opacity: 0, scale: 1.08 }}
         animate={{ opacity: 1, scale: 1.0 }}
         transition={{ duration: 2.0, ease: "easeOut" }}
