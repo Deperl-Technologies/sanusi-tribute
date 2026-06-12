@@ -134,7 +134,7 @@ export default function HeroSection() {
               textShadow: "0 4px 24px rgba(0,0,0,0.7)",
             }}
           >
-            Comr. Sanusi
+            Hon. Sanusi
             <br />
             Monsuru Arisekola
           </h1>
