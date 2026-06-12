@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --forest-night: #0a1f14;
+  --ibadan-green: #1b3a28;
+  --worn-gold: #c8972a;
+  --gold-light: #e2b84a;
+  --parchment: #e8d5a3;
+  --cream: #f9f3e6;
+  --cream-dim: #bfb090;
+  --modal-overlay: rgba(5, 12, 8, 0.92);
+
+  /* Spacing scale */
+  --section-px: clamp(1.25rem, 5vw, 5rem);
+  --section-py: clamp(4rem, 8vw, 7rem);
+}
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+body {
+  background: var(--forest-night);
+  color: var(--parchment);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Gold sweep animation ──────────────────────────────── */
+@keyframes goldSweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+.gold-sweep {
+  background: linear-gradient(
+    90deg,
+    var(--worn-gold) 0%,
+    var(--cream) 40%,
+    var(--gold-light) 60%,
+    var(--worn-gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSweep 4s linear infinite;
+}
+
+/* ─── Ambient particles ──────────────────────────────────── */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.15;
+  }
+  90% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  background: var(--worn-gold);
+  pointer-events: none;
+  animation: floatUp linear infinite;
+}
+
+/* ─── Wish card entrance ─────────────────────────────────── */
+@keyframes wishSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wish-card-enter {
+  animation: wishSlideIn 0.45s ease forwards;
+}
+
+/* ─── Section wrapper ────────────────────────────────────── */
+.section-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--section-px);
+  padding-right: var(--section-px);
+}
+
+/* ─── Label style ────────────────────────────────────────── */
+.label {
+  font-family: "DM Mono", monospace;
+  font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--worn-gold);
+}
+
+/* ─── Gold divider ───────────────────────────────────────── */
+.gold-divider {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--worn-gold),
+    transparent
+  );
+  margin: 0 auto;
+}
+
+/* ─── Pillar cards grid ──────────────────────────────────── */
+.pillars-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .pillars-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* ─── Gallery strip ──────────────────────────────────────── */
+.gallery-strip {
+  display: flex;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  overflow-x: auto;
+  padding: 0.75rem var(--section-px) 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+.gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-card {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  /* Bigger: wider cards, taller portraits */
+  width: clamp(200px, 52vw, 280px);
+  height: clamp(260px, 66vw, 360px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 151, 42, 0.22);
+  background: var(--ibadan-green);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.gallery-card:hover {
+  border-color: rgba(200, 151, 42, 0.65);
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 12px 36px rgba(200, 151, 42, 0.18);
+}
+
+/* On wider screens, allow even more generous card size */
+@media (min-width: 640px) {
+  .gallery-card {
+    width: clamp(240px, 28vw, 300px);
+    height: clamp(300px, 36vw, 400px);
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-card {
+    width: clamp(260px, 22vw, 320px);
+    height: clamp(340px, 28vw, 440px);
+  }
+}
+
+/* ─── Wish Book modal ────────────────────────────────────── */
+.modal-sheet {
+  width: min(540px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px 24px 24px 24px;
+  overflow: hidden;
+  background: rgba(12, 28, 18, 0.98);
+  border: 1px solid rgba(200, 151, 42, 0.22);
+  box-shadow:
+    0 -4px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(200, 151, 42, 0.07);
+}
+@media (max-width: 639px) {
+  .modal-sheet {
+    border-radius: 20px 20px 0 0;
+    max-height: 92vh;
+    width: 100%;
+  }
+}
+
+/* ─── Music player ───────────────────────────────────────── */
+.music-bar {
+  width: min(360px, calc(100vw - 2rem));
+}
+
+/* ─── Celebrant reveal ───────────────────────────────────── */
+.reveal-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 8vw, 5.5rem);
+}
+.reveal-prayer {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--parchment);
+  text-align: center;
+}
+.reveal-wish-card {
+  background: rgba(27, 58, 40, 0.45);
+  border: 1px solid rgba(200, 151, 42, 0.14);
+  border-radius: 16px;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ─── Share button ───────────────────────────────────────── */
+.share-btn {
+  position: fixed;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 99px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.75rem, 1.8vw, 0.875rem);
+  font-weight: 500;
+  background: rgba(10, 31, 20, 0.92);
+  border: 1px solid rgba(200, 151, 42, 0.28);
+  color: var(--worn-gold);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.share-btn:hover {
+  background: rgba(27, 58, 40, 0.95);
+  border-color: rgba(200, 151, 42, 0.55);
+}
+
+/* ─── CTA Button ─────────────────────────────────────────── */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: clamp(0.85rem, 2.5vw, 1rem) clamp(2rem, 5vw, 3rem);
+  border-radius: 99px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #c8972a 0%, #e2b84a 50%, #c8972a 100%);
+  color: #0a1f14;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(200, 151, 42, 0.35);
+}
+.cta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(200, 151, 42, 0.45);
+}
+.cta-btn:active {
+  transform: scale(0.98);
+}
+
+/* ─── Input fields ───────────────────────────────────────── */
+.wish-input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  background: rgba(10, 31, 20, 0.85);
+  border: 1px solid rgba(200, 151, 42, 0.18);
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.25s;
+  resize: none;
+}
+.wish-input:focus {
+  border-color: rgba(200, 151, 42, 0.55);
+}
+.wish-input::placeholder {
+  color: rgba(191, 176, 144, 0.4);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--forest-night);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 151, 42, 0.4);
+  border-radius: 2px;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .gold-sweep {
+    animation: none;
+    -webkit-text-fill-color: var(--worn-gold);
+  }
+  .particle {
+    display: none;
+  }
+}
